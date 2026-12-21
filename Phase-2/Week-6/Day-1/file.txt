@@ -1,0 +1,100 @@
+```typescript
+import { BrowserContext, Page } from "@playwright/test";
+import { PlaywrightWrapper } from "../helpers/playwright";
+
+export class HomePage extends PlaywrightWrapper {
+    private readonly selectors = {
+        homeLabel: "//span[text()='Home']",
+        appLauncherIcon: "//div[@class='slds-icon-waffle']",
+        viewAllBtn: "//button[text()='View All']",
+        searchAppsField: "//input[@placeholder='Search apps or items...']",
+        casesLink: "(//p[@class='slds-truncate']/mark[text()='Cases'])[1]",
+        legalEntityLink: "(//p[@class='slds-truncate']/mark[text()='Legal Entities'])",
+        leadsTab: "//a[@title='Leads']",
+        appOrItem: (appName: string) => `(//mark[text()='${appName}'])[3]`,
+        individualsLink: "//mark[text()='Individuals']",
+        workTypeGroupLink: "//mark[text()='Work Type']",
+        salesLink: "(//p[@class='slds-truncate']/mark[text()='Sales'])[3]",
+        opportunitiesTab: "//span[text()='Opportunities']",
+        tasksTab: "//span[text()='Tasks']",
+        contactsTab: "//span[text()='Contacts']",
+    };
+
+    constructor(page: Page, context: BrowserContext) {
+        super(page, context);
+    }
+
+    public async verifyHomePage() {
+        await this.validateElementVisibility(this.selectors.homeLabel, "Home");
+    }
+
+    public async clickAppLauncher() {
+        await this.validateElementVisibility(this.selectors.appLauncherIcon, "App Launcher");
+        await this.click(this.selectors.appLauncherIcon, "App Launcher", "Button");
+    }
+
+    public async clickViewAll() {
+        await this.waitSelector(this.selectors.viewAllBtn);
+        await this.click(this.selectors.viewAllBtn, "View All", "Button");
+    }
+
+    public async enterSearchField(search: string) {
+        await this.type(this.selectors.searchAppsField, "Search Field", search);
+    }
+
+    public async clickCasesLink() {
+        await this.click(this.selectors.casesLink, "Cases", "Link");
+    }
+
+    public async clickLegalEntity() {
+        await this.click(this.selectors.legalEntityLink, "Legal Entities", "Link");
+    }
+
+    public async enterAppName(search: string) {
+        await this.type(this.selectors.searchAppsField, "Search Field", search);
+    }
+
+    public async clickLeadsTab() {
+        await this.waitSelector(this.selectors.leadsTab);
+        await this.click(this.selectors.leadsTab, "Leads", "Tab");
+    }
+
+    public async selectApp(selectApp: string) {
+        await this.type(this.selectors.searchAppsField, "Search Field", selectApp);
+        await this.waitSelector(this.selectors.appOrItem(selectApp));
+        await this.click(this.selectors.appOrItem(selectApp), selectApp, "Link");
+    }
+
+    public async clickIndividualsLink() {
+        await this.click(this.selectors.individualsLink, "Individuals", "Link");
+    }
+
+    public async clickWorkTypeGroupLink() {
+        await this.click(this.selectors.workTypeGroupLink, "Work Type", "Link");
+    }
+
+    public async clickSales() {
+        await this.click(this.selectors.salesLink, "Sales", "Link");
+    }
+
+    public async clickOpportunities() {
+        await this.waitSelector(this.selectors.opportunitiesTab);
+        await this.click(this.selectors.opportunitiesTab, "Opportunities", "Tab");
+    }
+
+    public async clickTasksTab() {
+        await this.waitSelector(this.selectors.tasksTab);
+        await this.click(this.selectors.tasksTab, "Tasks", "Tab");
+    }
+
+    public async typeSales() {
+        await this.type(this.selectors.searchAppsField, "Search Field", "Sales");
+        await this.page.locator(this.selectors.searchAppsField).press("Enter");
+    }
+
+    public async clickContact() {
+        await this.waitSelector(this.selectors.contactsTab);
+        await this.click(this.selectors.contactsTab, "Contacts", "Tab");
+    }
+}
+```
